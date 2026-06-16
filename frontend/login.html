@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to home</a>
+    
+        <div class="card">
+            <h1 class="card-logo">Spend<span>ly</span></h1>
+            <h1>Welcome back</h1>
+            <p>Sign in to continue to your dashboard</p>
+        
+            <form id="Form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrap">
+                        <input type="email" id="email" name="email" required />
+                    </div>
+                </div>
+        
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" name="password" required />
+                    </div>
+                </div>
+        
+                <div class="btn-row">
+                    <button type="reset" class="btn btn-reset" onclick="resetLogin()">Reset</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" onclick="loginUser()">Sign In</button>
+                </div>
+            </form>
+        
+            <div class="form-group" id="responseBox"></div>
+
+            <div class="links-section">
+                <span class="separator">Don't have an account?</span>
+                <a href="register.html">Create a free account →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

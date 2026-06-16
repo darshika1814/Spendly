@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Spendly</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Spend<span>ly</span></div>
+        <div class="nav-right">
+            <span id="welcomeUser">Welcome, User</span>
+            <button id="logoutBtn" onclick="logout()">Logout</button>
+            <button id="deleteacc" onclick="deleteAccount()">Delete Account</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="summary-section">
+            <div class="summary-card income-card">
+                <h2>Total Income:</h2>
+                <h3>(Current Month)</h3>
+                <p id="totalIncome">₹0</p>
+            </div>
+
+            <div class="summary-card expense-card">
+                <h2>Total Expense:</h2>
+                <h3>(Current Month)</h3>
+                <p id="totalExpense">₹0</p>
+            </div>
+
+            <div class="summary-card balance-card">
+                <h2>Current Balance:</h2>
+                <h3>(Current Month)</h3>
+                <p id="balance">₹0</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="section-header"></div><h2>Recent Transactions</h2></div>
+            <section class="action-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search transactions...">
+                </div>
+
+                <div class="filter-container">
+                    <select id="typeFilter">
+                        <option value="ALL">All Transactions</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                </div>
+
+                <button id="addTransactionBtn" onclick="openTransactionModal()">+ Add Transaction</button>
+            </section><br>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTableBody">
+                        <!-- JS will insert rows -->
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="section-header"></div><h2>All Transactions with in range</h2></div>
+
+            <section class="action-section">
+                <div class="date-filter">
+                    <input type="date" id="fromDate">
+                    <input type="date" id="toDate">
+                    <button onclick="filterByDate()">Apply</button>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="searchDateInput" placeholder="Search transactions...">
+                </div>
+
+                <div class="filter-container">
+                    <select id="typeDateFilter">
+                        <option value="ALL">All Transactions</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                </div>
+                
+            </section><br>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dateTransactionTableBody">
+                        <!-- JS will insert rows -->
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="charts-section">
+            <div class="chart-card">
+                <h2>Expense by Category(Current Month)</h2>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Monthly Income vs Expense</h2>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© Spendly. Designed by Darshika Gupta.</p>
+    </footer>
+
+
+    <!-- Add Transaction Modal -->
+    <div id="transactionModal" class="modal">
+
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <h2>Add Transaction</h2>
+                <button class="close-modal" onclick="closeTransactionModal()">Back</button>
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+                    <label for="transactionType">Type</label>
+                    <select id="transactionType" required>
+                        <option value="">Select Type</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" step="0.01" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionDate">Date</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" maxlength="500"></textarea>
+                </div>
+
+                <div id="responseBox"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" onclick="closeTransactionModal()">Cancel</button>
+                    <button type="submit" class="save-btn" id="submitBtn">Save Transaction</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
